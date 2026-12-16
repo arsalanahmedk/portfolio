@@ -1,8 +1,12 @@
 // Arsalan Ahmed Khan — Portfolio interactions.
 // No backend, no tracking, no data leaves the browser.
+// Motion (motion.dev) enhances entrances when available; everything
+// remains visible and working without it.
 
 (function () {
   "use strict";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Theme: saved choice wins, otherwise the system preference ----
   var root = document.documentElement;
@@ -44,27 +48,59 @@
   var roles = ["AI tools", "web apps", "Python software", "ML projects"];
   var rotator = document.getElementById("roleRotator");
   var index = 0;
-  if (rotator) {
+  if (rotator && !reduced) {
     window.setInterval(function () {
-      index = (index + 1) % roles.length;
-      rotator.textContent = roles[index];
-    }, 2600);
+      rotator.classList.add("swap");
+      window.setTimeout(function () {
+        index = (index + 1) % roles.length;
+        rotator.textContent = roles[index];
+        rotator.classList.remove("swap");
+      }, 300);
+    }, 2800);
   }
 
-  // ---- Reveal sections as they scroll into view ----
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+  // ---- Entrances: Motion if present, IntersectionObserver otherwise ----
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var MotionLib = window.Motion || null;
+
+  if (!reduced && MotionLib && MotionLib.animate) {
+    try {
+      var heroEls = document.querySelectorAll(".hero-anim");
+      MotionLib.animate(heroEls,
+        { opacity: [0, 1], y: [34, 0], filter: ["blur(10px)", "blur(0px)"] },
+        { duration: 0.9, delay: MotionLib.stagger ? MotionLib.stagger(0.09) : 0,
+          easing: [0.23, 1, 0.32, 1] });
+    } catch (e) { /* hero stays visible */ }
+  }
+
+  if (!reduced && revealEls.length) {
+    root.classList.add("anim");
+    if (MotionLib && MotionLib.inView) {
+      revealEls.forEach(function (el) {
+        MotionLib.inView(el, function () {
+          el.classList.add("visible");
+        }, { amount: 0.12 });
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
+      // Safety net: never leave content hidden.
+      window.setTimeout(function () {
+        revealEls.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) { el.classList.add("visible"); }
+        });
+      }, 2500);
+    } else if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("visible"); });
+    }
   }
 
   // ---- Highlight the nav link for the section in view ----
