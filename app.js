@@ -45,7 +45,7 @@
   }
 
   // ---- Rotating role words in the hero ----
-  var roles = ["AI tools", "web apps", "Python software", "ML projects"];
+  var roles = ["AI tools", "web apps", "Python systems", "ML projects"];
   var rotator = document.getElementById("roleRotator");
   var index = 0;
   if (rotator && !reduced) {

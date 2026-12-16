@@ -25,7 +25,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 ul,ol{list-style:none}
 ::selection{background:var(--accent-bright);color:#fff}
-.blue{color:var(--accent)}
+.blue{color:var(--accent);margin-inline:.03em}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--accent-bright);outline-offset:3px;border-radius:8px}
 
