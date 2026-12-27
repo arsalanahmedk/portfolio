@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 695">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A78FF"/><stop offset="1" stop-color="#14248F"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient></defs>
+<rect width="927" height="695" fill="url(#g)"/>
+<circle cx="810" cy="60" r="250" fill="#ffffff" opacity="0.16"/><circle cx="60" cy="680" r="280" fill="#000000" opacity="0.20"/>
+<circle cx="150" cy="120" r="70" fill="#ffffff" opacity="0.10"/><circle cx="790" cy="560" r="110" fill="#ffffff" opacity="0.10"/>
+<rect x="238" y="92" width="451" height="330" rx="28" fill="#0b0b12" opacity="0.28"/>
+<rect x="228" y="78" width="471" height="340" rx="28" fill="url(#w)"/>
+<circle cx="268" cy="112" r="8" fill="#ff5f57"/><circle cx="294" cy="112" r="8" fill="#febc2e"/><circle cx="320" cy="112" r="8" fill="#28c840"/>
+<rect x="352" y="100" width="300" height="24" rx="12" fill="#e6e9f5"/>
+<rect x="262" y="150" width="150" height="150" rx="30" fill="url(#g)"/>
+<text x="337" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">CUDA</text>
+<rect x="442" y="162" width="205" height="24" rx="12" fill="#17172a"/>
+<rect x="442" y="202" width="168" height="16" rx="8" fill="#b9c0d8"/>
+<rect x="442" y="232" width="188" height="16" rx="8" fill="#d5daec"/>
+<rect x="442" y="272" width="118" height="38" rx="19" fill="#0b0b12"/>
+<rect x="572" y="272" width="82" height="38" rx="19" fill="#e6e9f5"/>
+<rect x="262" y="332" width="118" height="52" rx="16" fill="#eef1fb"/>
+<rect x="396" y="332" width="118" height="52" rx="16" fill="#eef1fb"/>
+<rect x="530" y="332" width="124" height="52" rx="16" fill="#eef1fb"/>
+<text x="463" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">FloodVision CUDA</text>
+<text x="463" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" fill="#ffffff" opacity="0.86">Satellite flood mapping on GPU</text>
+<rect x="298" y="590" rx="24" width="330" height="50" fill="#000000" opacity="0.28"/>
+<text x="463" y="624" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">41×–74× faster</text>
+</svg>
